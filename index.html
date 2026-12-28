@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>밥세공기 공구 상품</title>
+<style>
+  :root {
+    --cream: #FAF3DF;
+    --cream-deep: #F3E8C8;
+    --card: #FFFDF7;
+    --yellow: #FFE600;
+    --btn-yellow: #FFD24C;
+    --ink: #4A2C1D;
+    --ink-soft: #7A5A47;
+    --orange: #D96B27;
+    --blush: #FFE0E3;
+    --mint: #DDF3E8;
+    --lav: #E5E0FA;
+    --peach: #FCE7CC;
+    --pink-cheek: #F5A3B2;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 18px 18px 46px;
+  }
+
+  /* Hero Mascot Card */
+  .hero-card {
+    position: relative;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    border-radius: 28px;
+    box-shadow: 0 6px 0 var(--ink);
+    overflow: visible;
+    padding: 6px;
+    margin-bottom: 30px;
+  }
+
+  .hero-img-wrap {
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--yellow);
+    aspect-ratio: 1 / 1;
+  }
+
+  .hero-img-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .live-pill {
+    position: absolute;
+    left: 50%;
+    bottom: -18px;
+    transform: translateX(-50%);
+    background: #FFFFFF;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 0 3px 0 var(--ink);
+    padding: 7px 18px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #FF6B8A;
+    border: 1.5px solid var(--ink);
+    flex-shrink: 0;
+  }
+
+  /* Country Pills */
+  .tag-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    flex-wrap: wrap;
+  }
+
+  .tag-pill {
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .tag-pill.kr { background: var(--blush); }
+  .tag-pill.jp { background: var(--mint); }
+  .tag-pill.cn { background: var(--lav); }
+
+  /* Brand Header */
+  .brand-title {
+    margin: 0;
+    text-align: center;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+  }
+
+  .brand-title .bar {
+    display: inline-block;
+    width: 4px;
+    height: 22px;
+    border-radius: 2px;
+    background: #F49D37;
+  }
+
+  .brand-sub {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .brand-sub2 {
+    margin: 3px 0 22px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  /* Search Box */
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 2.5px solid #E5D6B3;
+    border-radius: 16px;
+    padding: 12px 15px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 0 rgba(74, 44, 29, 0.06);
+  }
+
+  .search-box:focus-within {
+    border-color: var(--ink);
+  }
+
+  .search-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: #B4A089;
+  }
+
+  .search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    font-family: inherit;
+  }
+
+  .search-input::placeholder {
+    color: #AE9B84;
+    font-weight: 500;
+  }
+
+  /* Section Header */
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 6px;
+  }
+
+  .sec-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .count-badge {
+    background: #FFD65A;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .sec-desc {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* Product List */
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: var(--card);
+    border: 2px solid #EFE3C4;
+    border-radius: 20px;
+    padding: 13px 14px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 3px 0 #EADBBA;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  .item:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #EADBBA;
+  }
+
+  .prod-thumb {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    border: 2px solid var(--ink);
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+    background: var(--cream-deep);
+    box-shadow: 0 2px 0 rgba(74, 44, 29, 0.14);
+  }
+
+  .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-title {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .item-num {
+    color: var(--orange);
+    margin-right: 4px;
+  }
+
+  .item-desc {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.35;
+    font-weight: 500;
+  }
+
+  .item-right {
+    text-align: right;
+    flex-shrink: 0;
+    margin-left: 4px;
+  }
+
+  .item-price {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 3px;
+    white-space: nowrap;
+  }
+
+  .item-cta {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+
+  .empty {
+    display: none;
+    text-align: center;
+    padding: 28px 16px;
+    background: var(--card);
+    border: 2px dashed #DFCFA9;
+    border-radius: 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  /* Bottom Big CTA */
+  .store-btn {
+    display: block;
+    width: 100%;
+    margin: 24px 0 30px;
+    padding: 16px 18px;
+    text-align: center;
+    text-decoration: none;
+    background: var(--btn-yellow);
+    border: 2.5px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 0 5px 0 var(--ink);
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  .store-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--ink);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding-top: 4px;
+  }
+
+  .footer-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    overflow: hidden;
+    margin: 0 auto 10px;
+    background: var(--yellow);
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .footer-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .footer-brand {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+
+  .footer-brand span {
+    color: #F49D37;
+    margin: 0 3px;
+  }
+
+  .footer-note {
+    margin: 0;
+    font-size: 11px;
+    color: #9A826B;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Hero Mascot -->
+    <div class="hero-card">
+      <div class="hero-img-wrap">
+        <img src="mascot.jpg" alt="밥세공기 삼총사 캐릭터" />
+      </div>
+      <div class="live-pill">
+        <span class="live-dot"></span>
+        <span>산지직송 공구 진행 중</span>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="tag-row">
+      <span class="tag-pill kr">한식 · 두오</span>
+      <span class="tag-pill jp">일식 · 루코</span>
+      <span class="tag-pill cn">중식 · 판미</span>
+    </div>
+
+    <!-- Brand Title -->
+    <h1 class="brand-title">밥세공기 <span class="bar"></span> 집밥레시피</h1>
+    <p class="brand-sub">오늘 뭐 먹지 고민 끝, 쉬운 집밥 레시피</p>
+    <p class="brand-sub2">제철 재료는 산지직송 공구로 준비해요</p>
+
+    <!-- Search -->
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input id="searchInput" class="search-input" type="search" placeholder="검색어를 입력해주세요." />
+    </div>
+
+    <!-- Section Header -->
+    <div class="sec-head">
+      <h2 class="sec-title">지금 공구 중인 상품</h2>
+      <span id="countBadge" class="count-badge">5개</span>
+    </div>
+    <p class="sec-desc">상품을 누르면 스마트스토어로 이동해요. 거기서 바로 주문하시면 돼요.</p>
+
+    <!-- Product Cards (Verified 복희네 곳간 SmartStore URLs & Real Photos) -->
+    <div id="productList" class="list">
+      <a class="item" data-search="해남 꿀고구마 베니하루카 고구마 눈꽃고구마 치즈볼" href="https://smartstore.naver.com/bokhee-gotgan/products/13970854941" target="_blank" rel="noopener noreferrer">
+        <img class="prod-thumb" src="prod-sweetpotato.jpg" alt="해남 햇 꿀고구마" />
+        <div class="item-body">
+          <p class="item-title"><span class="item-num">1 -</span>해남 햇 꿀고구마</p>
+          <p class="item-desc">눈꽃 고구마·에어프라이어 간식으로 딱</p>
+        </div>
+        <div class="item-right">
+          <div class="item-price">8,500원~</div>
+          <div class="item-cta">주문하기 &gt;</div>
+        </div>
+      </a>
+
+      <a class="item" data-search="제주 구좌 흙당근 못난이 당근 3kg 5kg" href="https://smartstore.naver.com/bokhee-gotgan/products/13967257192" target="_blank" rel="noopener noreferrer">
+        <img class="prod-thumb" src="prod-carrot-sm.jpg" alt="제주 구좌 흙당근 못난이 3·5kg" />
+        <div class="item-body">
+          <p class="item-title"><span class="item-num">2 -</span>제주 구좌 흙당근 못난이 3·5kg</p>
+          <p class="item-desc">모양만 자유로운 못난이, 주스·라페용으로 굿</p>
+        </div>
+        <div class="item-right">
+          <div class="item-price">8,900원~</div>
+          <div class="item-cta">주문하기 &gt;</div>
+        </div>
+      </a>
+
+      <a class="item" data-search="제주 구좌 흙당근 당근 10kg 대용량" href="https://smartstore.naver.com/bokhee-gotgan/products/13967261674" target="_blank" rel="noopener noreferrer">
+        <img class="prod-thumb" src="prod-carrot-lg.jpg" alt="제주 구좌 흙당근 10kg" />
+        <div class="item-body">
+          <p class="item-title"><span class="item-num">3 -</span>제주 구좌 흙당근 10kg</p>
+          <p class="item-desc">가족용·쟁여두고 먹기 좋은 대용량</p>
+        </div>
+        <div class="item-right">
+          <div class="item-price">14,900원</div>
+          <div class="item-cta">주문하기 &gt;</div>
+        </div>
+      </a>
+
+      <a class="item" data-search="듀록 꽃삼겹 2mm 삼겹살 돼지고기 파채구이" href="https://smartstore.naver.com/bokhee-gotgan/products/13975891784" target="_blank" rel="noopener noreferrer">
+        <img class="prod-thumb" src="prod-duroc.jpg" alt="듀록 꽃삼겹 2mm" />
+        <div class="item-body">
+          <p class="item-title"><span class="item-num">4 -</span>듀록 꽃삼겹 2mm</p>
+          <p class="item-desc">쫀득한 식감, 파채랑 같이 구워보세요</p>
+        </div>
+        <div class="item-right">
+          <div class="item-price">22,900원~</div>
+          <div class="item-cta">주문하기 &gt;</div>
+        </div>
+      </a>
+
+      <a class="item" data-search="참송이 버섯 선물세트 1kg 버터간장구이" href="https://smartstore.naver.com/bokhee-gotgan/products/13969171568" target="_blank" rel="noopener noreferrer">
+        <img class="prod-thumb" src="prod-chamsongi.jpg" alt="참송이 버섯 1kg" />
+        <div class="item-body">
+          <p class="item-title"><span class="item-num">5 -</span>참송이 버섯 1kg</p>
+          <p class="item-desc">구워서 소금·버터만 살짝, 향이 다 해요</p>
+        </div>
+        <div class="item-right">
+          <div class="item-price">55,900원</div>
+          <div class="item-cta">주문하기 &gt;</div>
+        </div>
+      </a>
+    </div>
+
+    <div id="emptyState" class="empty">
+      찾는 상품이 아직 없어요 🍚<br />전체 상품은 아래 스토어 버튼에서 확인해 주세요!
+    </div>
+
+    <!-- Bottom Big Yellow Store Button -->
+    <a class="store-btn" href="https://smartstore.naver.com/bokhee-gotgan" target="_blank" rel="noopener noreferrer">
+      스마트스토어에서 전체 상품 보기 &gt;
+    </a>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-avatar">
+        <img src="mascot.jpg" alt="밥세공기" />
+      </div>
+      <p class="footer-brand">밥세공기<span>|</span>집밥레시피</p>
+      <p class="footer-note">표시 가격은 스마트스토어 기준이며 옵션·시기에 따라 변동될 수 있어요.<br />정확한 가격과 배송 안내는 상품 페이지에서 확인해 주세요.</p>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById("searchInput");
+    const items = Array.from(document.querySelectorAll("#productList .item"));
+    const countBadge = document.getElementById("countBadge");
+    const emptyState = document.getElementById("emptyState");
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+      for (const el of items) {
+        const hay = (el.dataset.search || "") + " " + el.innerText.toLowerCase();
+        const show = !q || hay.includes(q);
+        el.style.display = show ? "flex" : "none";
+        if (show) visible++;
+      }
+      countBadge.textContent = `${visible}개`;
+      emptyState.style.display = visible === 0 ? "block" : "none";
+    });
+  </script>
+</body>
+</html>
